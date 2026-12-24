@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>  </title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC",
+                 "Microsoft YaHei", sans-serif;
+    background: #0e1710;
+    color: #eaf5ec;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 640px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- 顶部 ---------- */
+  header { text-align: center; padding: 64px 0 40px; }
+
+  .logo {
+    width: 84px; height: 84px; margin: 0 auto 22px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #6ee7a0, #2fbf71);
+    display: grid; place-items: center;
+    box-shadow: 0 14px 36px rgba(47, 191, 113, .35);
+  }
+  .logo svg { width: 42px; height: 42px; }
+
+  h1 { font-size: 30px; font-weight: 800; letter-spacing: -.5px; margin-bottom: 10px; }
+
+  .tagline { color: #9db8a4; font-size: 15px; }
+
+  /* ---------- 下载按钮 ---------- */
+  .download-box { padding: 8px 0 48px; }
+
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; padding: 17px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #6ee7a0, #2fbf71);
+    color: #0b2015; font-size: 17px; font-weight: 700;
+    text-decoration: none; border: none; cursor: pointer;
+    box-shadow: 0 12px 30px rgba(47, 191, 113, .32);
+    transition: transform .22s, box-shadow .22s;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 38px rgba(47, 191, 113, .45); }
+  .btn:active { transform: translateY(0) scale(.985); }
+  .btn svg { width: 21px; height: 21px; }
+
+  .meta {
+    display: flex; justify-content: center; gap: 22px; flex-wrap: wrap;
+    margin-top: 16px; font-size: 13px; color: #86a58e;
+  }
+
+  /* ---------- 二维码 ---------- */
+  .qr-section {
+    display: flex; align-items: center; gap: 22px;
+    padding: 24px; margin-bottom: 48px;
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 18px;
+  }
+  .qr {
+    width: 110px; height: 110px; flex-shrink: 0;
+    border-radius: 12px; background: #fff; padding: 8px;
+    display: grid; place-items: center;
+  }
+  .qr svg { width: 100%; height: 100%; }
+  .qr-text h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .qr-text p { font-size: 13.5px; color: #9db8a4; }
+
+  /* ---------- 特点 ---------- */
+  .features { display: grid; gap: 12px; padding-bottom: 56px; }
+
+  .feature {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 20px;
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 14px;
+  }
+  .feature-ico {
+    width: 38px; height: 38px; flex-shrink: 0;
+    border-radius: 11px; display: grid; place-items: center;
+    background: rgba(47, 191, 113, .16);
+  }
+  .feature-ico svg { width: 19px; height: 19px; stroke: #6ee7a0; }
+  .feature b { display: block; font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+  .feature span { font-size: 13px; color: #9db8a4; }
+
+  /* ---------- 页脚 ---------- */
+  footer {
+    text-align: center; padding: 28px 0 40px;
+    border-top: 1px solid rgba(255,255,255,.07);
+    font-size: 13px; color: #7e9985;
+  }
+
+  /* ---------- 弹窗 ---------- */
+  .modal-mask {
+    position: fixed; inset: 0; z-index: 999;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+    background: rgba(4, 10, 6, .72);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    opacity: 0; visibility: hidden;
+    transition: opacity .28s ease, visibility .28s ease;
+  }
+  .modal-mask.show { opacity: 1; visibility: visible; }
+
+  .modal {
+    width: 100%; max-width: 320px;
+    padding: 32px 26px 26px;
+    text-align: center;
+    border-radius: 22px;
+    background: linear-gradient(160deg, #16241a, #0f1a13);
+    border: 1px solid rgba(110, 231, 160, .22);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, .6),
+                0 0 60px rgba(47, 191, 113, .14);
+    transform: translateY(18px) scale(.94);
+    transition: transform .32s cubic-bezier(.2, .9, .3, 1.2);
+  }
+  .modal-mask.show .modal { transform: translateY(0) scale(1); }
+
+  .modal-ico {
+    width: 60px; height: 60px; margin: 0 auto 20px;
+    border-radius: 50%; display: grid; place-items: center;
+    background: rgba(47, 191, 113, .16);
+    border: 1px solid rgba(110, 231, 160, .3);
+  }
+  .modal-ico svg { width: 28px; height: 28px; stroke: #6ee7a0; }
+
+  .modal h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+  .modal p { font-size: 15px; color: #9db8a4; line-height: 1.65; margin-bottom: 26px; }
+
+  .modal-btn {
+    width: 100%; padding: 13px;
+    border: none; border-radius: 12px; cursor: pointer;
+    font-family: inherit; font-size: 15px; font-weight: 700;
+    color: #0b2015;
+    background: linear-gradient(135deg, #6ee7a0, #2fbf71);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .modal-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(47, 191, 113, .35); }
+  .modal-btn:active { transform: translateY(0) scale(.985); }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- 顶部 -->
+  <header>
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0b2015" stroke-width="2.2"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l11-2v13"/>
+        <circle cx="6.5" cy="18" r="2.6" fill="#0b2015" stroke="none"/>
+        <circle cx="17.5" cy="16" r="2.6" fill="#0b2015" stroke="none"/>
+      </svg>
+    </div>
+    <h1>哈密瓜音乐</h1>
+    <p class="tagline">清爽听歌 · 安卓专享</p>
+  </header>
+
+  <!-- 下载按钮 -->
+  <div class="download-box">
+    <a href="#" class="btn" id="downloadBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      立即下载 APK
+    </a>
+    <div class="meta">
+      <span>版本 v1.0.0</span>
+      <span>大小 12.6 MB</span>
+      <span>需 Android 8.0+</span>
+    </div>
+  </div>
+
+  <!-- 二维码 -->
+  <div class="qr-section">
+    <div class="qr">
+      <svg viewBox="0 0 29 29" shape-rendering="crispEdges">
+        <rect width="29" height="29" fill="#fff"/>
+        <g fill="#0e1710">
+          <path d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2z"/>
+          <path d="M22 0h7v7h-7zM23 1v5h5V1zM24 2h3v3h-3z"/>
+          <path d="M0 22h7v7H0zM1 23v5h5v-5zM2 24h3v3H2z"/>
+          <rect x="9" y="0" width="1" height="1"/><rect x="11" y="1" width="1" height="1"/>
+          <rect x="13" y="2" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/>
+          <rect x="12" y="4" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/>
+          <rect x="13" y="6" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/>
+          <rect x="0" y="9" width="1" height="1"/><rect x="3" y="9" width="1" height="1"/>
+          <rect x="6" y="9" width="1" height="1"/><rect x="9" y="9" width="1" height="1"/>
+          <rect x="12" y="9" width="1" height="1"/><rect x="15" y="9" width="1" height="1"/>
+          <rect x="18" y="9" width="1" height="1"/><rect x="21" y="9" width="1" height="1"/>
+          <rect x="24" y="9" width="1" height="1"/><rect x="27" y="9" width="1" height="1"/>
+          <rect x="1" y="11" width="1" height="1"/><rect x="5" y="11" width="1" height="1"/>
+          <rect x="9" y="11" width="1" height="1"/><rect x="13" y="11" width="1" height="1"/>
+          <rect x="17" y="11" width="1" height="1"/><rect x="21" y="11" width="1" height="1"/>
+          <rect x="25" y="11" width="1" height="1"/><rect x="2" y="13" width="1" height="1"/>
+          <rect x="7" y="13" width="1" height="1"/><rect x="12" y="13" width="1" height="1"/>
+          <rect x="16" y="13" width="1" height="1"/><rect x="20" y="13" width="1" height="1"/>
+          <rect x="24" y="13" width="1" height="1"/><rect x="28" y="13" width="1" height="1"/>
+          <rect x="0" y="15" width="1" height="1"/><rect x="4" y="15" width="1" height="1"/>
+          <rect x="8" y="15" width="1" height="1"/><rect x="14" y="15" width="1" height="1"/>
+          <rect x="19" y="15" width="1" height="1"/><rect x="23" y="15" width="1" height="1"/>
+          <rect x="26" y="15" width="1" height="1"/><rect x="10" y="17" width="1" height="1"/>
+          <rect x="13" y="17" width="1" height="1"/><rect x="16" y="17" width="1" height="1"/>
+          <rect x="20" y="17" width="1" height="1"/><rect x="24" y="17" width="1" height="1"/>
+          <rect x="27" y="17" width="1" height="1"/><rect x="9" y="19" width="1" height="1"/>
+          <rect x="12" y="19" width="1" height="1"/><rect x="17" y="19" width="1" height="1"/>
+          <rect x="21" y="19" width="1" height="1"/><rect x="25" y="19" width="1" height="1"/>
+          <rect x="10" y="21" width="1" height="1"/><rect x="14" y="21" width="1" height="1"/>
+          <rect x="18" y="21" width="1" height="1"/><rect x="22" y="21" width="1" height="1"/>
+          <rect x="26" y="21" width="1" height="1"/><rect x="9" y="23" width="1" height="1"/>
+          <rect x="13" y="23" width="1" height="1"/><rect x="17" y="23" width="1" height="1"/>
+          <rect x="21" y="23" width="1" height="1"/><rect x="25" y="23" width="1" height="1"/>
+          <rect x="10" y="25" width="1" height="1"/><rect x="14" y="25" width="1" height="1"/>
+          <rect x="18" y="25" width="1" height="1"/><rect x="22" y="25" width="1" height="1"/>
+          <rect x="26" y="25" width="1" height="1"/><rect x="9" y="27" width="1" height="1"/>
+          <rect x="13" y="27" width="1" height="1"/><rect x="17" y="27" width="1" height="1"/>
+          <rect x="21" y="27" width="1" height="1"/><rect x="25" y="27" width="1" height="1"/>
+        </g>
+      </svg>
+    </div>
+    <div class="qr-text">
+      <h3>扫码下载</h3>
+      <p>使用手机浏览器扫描二维码，即可下载安装「哈密瓜音乐」。</p>
+    </div>
+  </div>
+
+  <!-- 特点 -->
+  <div class="features">
+    <div class="feature">
+      <div class="feature-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12h3l2-7 4 14 3-9 2 2h4"/>
+        </svg>
+      </div>
+      <div><b>高清音质</b><span>支持无损格式播放，听感通透</span></div>
+    </div>
+
+    <div class="feature">
+      <div class="feature-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18V5l11-2v13"/>
+          <circle cx="6.5" cy="18" r="2.2"/>
+          <circle cx="17.5" cy="16" r="2.2"/>
+        </svg>
+      </div>
+      <div><b>本地与在线播放</b><span>支持本地音频扫描，也能在线听歌</span></div>
+    </div>
+
+    <div class="feature">
+      <div class="feature-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 6h16M4 12h16M4 18h10"/>
+        </svg>
+      </div>
+      <div><b>歌词同步</b><span>桌面歌词、逐句滚动，跟唱更轻松</span></div>
+    </div>
+
+    <div class="feature">
+      <div class="feature-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="2" width="14" height="20" rx="2.5"/>
+          <line x1="10" y1="18.5" x2="14" y2="18.5"/>
+        </svg>
+      </div>
+      <div><b>轻量省电</b><span>安装包小巧，后台播放更省电</span></div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  © 2025 哈密瓜音乐 · 
+</footer>
+
+<!-- 弹窗 -->
+<div class="modal-mask" id="modalMask">
+  <div class="modal">
+    <div class="modal-ico">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"/>
+        <line x1="12" y1="8" x2="12" y2="13"/>
+        <circle cx="12" cy="16.5" r="1.1" fill="currentColor" stroke="none"/>
+      </svg>
+    </div>
+    <h3>温馨提示</h3>
+    <p>软件升级暂不提供下载</p>
+    <button class="modal-btn" id="modalClose">我知道了</button>
+  </div>
+</div>
+
+<script>
+  const mask = document.getElementById('modalMask');
+  const downloadBtn = document.getElementById('downloadBtn');
+  const modalClose = document.getElementById('modalClose');
+
+  // 点击下载 → 弹出提示
+  downloadBtn.addEventListener('click', function (e) {
+    e.preventDefault();
+    mask.classList.add('show');
+  });
+
+  // 关闭弹窗
+  modalClose.addEventListener('click', function () {
+    mask.classList.remove('show');
+  });
+
+  // 点击遮罩关闭
+  mask.addEventListener('click', function (e) {
+    if (e.target === mask) mask.classList.remove('show');
+  });
+
+  // ESC 键关闭
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && mask.classList.contains('show')) {
+      mask.classList.remove('show');
+    }
+  });
+</script>
+
+</body>
+</html>
